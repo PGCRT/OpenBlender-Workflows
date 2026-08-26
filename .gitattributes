@@ -1,0 +1,2 @@
+# The workflow updater downloads raw files (LF); keep LF canonical
+* text=auto eol=lf
