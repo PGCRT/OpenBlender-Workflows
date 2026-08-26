@@ -15,6 +15,5 @@ fetches this repository and replaces the local workflow copies.
 | `MESH_to RIG` | Mesh auto-rigging ([OpenBlender-SkinTokens-CRT](https://github.com/PGCRT/OpenBlender-SkinTokens-CRT)) |
 | `IMG_to_RIG`, `VID_to_RIG` | Image/video to rig |
 | `TXT_to_VID`, `IMG_to_VID`, `VID_to_VID` | Video generation (LTX) |
-| `Environment_Checker` | ComfyUI environment diagnostics |
 
 Versioned starting at `v0.4.0`.
