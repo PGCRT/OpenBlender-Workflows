@@ -1,0 +1,154 @@
+{
+  "85": {
+    "inputs": {
+      "file": "runway_small (16).mp4",
+      "video-preview": ""
+    },
+    "class_type": "LoadVideo",
+    "_meta": {
+      "title": "Load Video"
+    }
+  },
+  "86": {
+    "inputs": {
+      "video": [
+        "125",
+        0
+      ]
+    },
+    "class_type": "GetVideoComponents",
+    "_meta": {
+      "title": "Get Video Components"
+    }
+  },
+  "109": {
+    "inputs": {
+      "threshold": 0.6,
+      "class_name": "person",
+      "max_detections": 2,
+      "model": [
+        "111",
+        0
+      ],
+      "image": [
+        "86",
+        0
+      ]
+    },
+    "class_type": "RTDETR_detect",
+    "_meta": {
+      "title": "Run Real-Time Detection (RT-DETR)"
+    }
+  },
+  "111": {
+    "inputs": {
+      "patch_cublaslinear": false,
+      "attention_method": "comfy kitchen attention",
+      "enable_fp16_accumulation": true
+    },
+    "class_type": "CRTAutoDLSAM3BodyRTDETRDetector",
+    "_meta": {
+      "title": "SAM3DBody RT-DETR Detector (CRT AutoDL)"
+    }
+  },
+  "119": {
+    "inputs": {
+      "model_name": "BF16"
+    },
+    "class_type": "CRTAutoDLSAM3BodyModel",
+    "_meta": {
+      "title": "SAM 3D Body Model (CRT AutoDL)"
+    }
+  },
+  "125": {
+    "inputs": {
+      "start_time": 0,
+      "duration": 0,
+      "strict_duration": false,
+      "video": [
+        "85",
+        0
+      ]
+    },
+    "class_type": "Video Slice",
+    "_meta": {
+      "title": "Trim Video"
+    }
+  },
+  "127": {
+    "inputs": {
+      "format": "glb",
+      "format.mesh_style": "body_mesh",
+      "format.mesh_style.bone_vis": "off",
+      "format.mesh_style.shader": "default",
+      "format.bone_smooth_window": 0,
+      "fps": 24,
+      "camera_translation": "off",
+      "track_index": -1,
+      "pose_data": [
+        "130",
+        0
+      ],
+      "sam3d_body_model": [
+        "119",
+        0
+      ]
+    },
+    "class_type": "BuildPoseFile",
+    "_meta": {
+      "title": "Create 3D Animation File"
+    }
+  },
+  "129": {
+    "inputs": {
+      "run_hand_refinement": true,
+      "fov": 0,
+      "batch_size": 64,
+      "sam3d_body_model": [
+        "119",
+        0
+      ],
+      "image": [
+        "86",
+        0
+      ],
+      "bboxes": [
+        "109",
+        0
+      ]
+    },
+    "class_type": "SAM3DBody_Predict",
+    "_meta": {
+      "title": "Run SAM3D Body Prediction"
+    }
+  },
+  "130": {
+    "inputs": {
+      "strength": 1,
+      "method": "gaussian",
+      "window": 7,
+      "rotation_threshold_degrees": 15,
+      "mhr_pose_data": [
+        "129",
+        0
+      ]
+    },
+    "class_type": "SAM3DBody_Smooth",
+    "_meta": {
+      "title": "Smooth SAM3D Body Pose Data"
+    }
+  },
+  "133": {
+    "inputs": {
+      "model_file": [
+        "127",
+        0
+      ],
+      "image": ""
+    },
+    "class_type": "Preview3D",
+    "_meta": {
+      "title": "Preview 3D & Animation"
+    }
+  }
+}

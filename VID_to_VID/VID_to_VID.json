@@ -1,0 +1,254 @@
+{
+  "88": {
+    "inputs": {
+      "frame_rate": 24,
+      "loop_count": 0,
+      "filename_prefix": "AnimateDiff",
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 8,
+      "save_metadata": true,
+      "trim_to_audio": false,
+      "pingpong": false,
+      "save_output": true,
+      "images": [
+        "564",
+        0
+      ],
+      "audio": [
+        "564",
+        1
+      ]
+    },
+    "class_type": "VHS_VideoCombine",
+    "_meta": {
+      "title": "Video Combine 🎥🅥🅗🅢"
+    }
+  },
+  "443": {
+    "inputs": {
+      "video": "part_003.mp4",
+      "force_rate": 24,
+      "custom_width": 0,
+      "custom_height": 0,
+      "frame_load_cap": 0,
+      "skip_first_frames": 0,
+      "select_every_nth": 1,
+      "format": "LTXV"
+    },
+    "class_type": "VHS_LoadVideo",
+    "_meta": {
+      "title": "Load Video (Upload) 🎥🅥🅗🅢"
+    }
+  },
+  "499": {
+    "inputs": {},
+    "class_type": "FancyTimerNode",
+    "_meta": {
+      "title": "Execution Timer"
+    }
+  },
+  "562": {
+    "inputs": {
+      "prompt": "",
+      "seed": 0,
+      "Image I2V / V2V FirstFrame": [
+        "565",
+        0
+      ],
+      "Video (V2V image batch)": [
+        "443",
+        0
+      ],
+      "V2V Depth": [
+        "443",
+        0
+      ],
+      "source_audio": [
+        "443",
+        2
+      ],
+      "MegaPixels (override)": [
+        "566",
+        0
+      ]
+    },
+    "class_type": "CRT_LTX23USConfig",
+    "_meta": {
+      "title": "LTX US Config (CRT)"
+    }
+  },
+  "564": {
+    "inputs": {
+      "workflow_mode": "V2V",
+      "quality": "Standard",
+      "live_preview": false,
+      "frame_count_from_audio": false,
+      "vae_decode_tiled": true,
+      "unload_model_before_vae_decode": true,
+      "low_vram": true,
+      "megapixels_target": 1,
+      "aspect_ratio": "16:9 (Landscape)",
+      "frame_count": 161,
+      "v2v_mode": "Depth Control",
+      "v2v_guide_strength": 0.6,
+      "v2v_aspect_ratio": "16:9 (Landscape)",
+      "legacy_sampler_main": "euler",
+      "legacy_sampler_refine": "euler",
+      "steps": 9,
+      "generated_audio_gain_db": -12,
+      "firstframe_strength": 0.7,
+      "legacy_compat_1": false,
+      "legacy_compat_2": 0.25,
+      "legacy_compat_3": true,
+      "legacy_compat_4": 10,
+      "legacy_compat_5": 8,
+      "legacy_compat_6": 8,
+      "models_pipe": [
+        "537:506",
+        0
+      ],
+      "config_pipe": [
+        "562",
+        0
+      ]
+    },
+    "class_type": "CRT_LTX23UnifiedSampler",
+    "_meta": {
+      "title": ""
+    }
+  },
+  "565": {
+    "inputs": {
+      "image": "example.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "FirstFrame"
+    }
+  },
+  "566": {
+    "inputs": {
+      "value": 1
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "Megapixels"
+    }
+  },
+  "537:533": {
+    "inputs": {},
+    "class_type": "CRTAutoDLLTX25AudioVAE",
+    "_meta": {
+      "title": "LTX2.5 AUDIO VAE (CRT AutoDL)"
+    }
+  },
+  "537:532": {
+    "inputs": {},
+    "class_type": "CRTAutoDLLTX25CLIP",
+    "_meta": {
+      "title": "LTX2.5 CLIP w4a8 Light (CRT AutoDL)"
+    }
+  },
+  "537:534": {
+    "inputs": {},
+    "class_type": "CRTAutoDLLTX25VideoVAE",
+    "_meta": {
+      "title": "LTX2.5 VIDEO VAE (CRT AutoDL)"
+    }
+  },
+  "537:535": {
+    "inputs": {},
+    "class_type": "CRTAutoDLLTX25SpatialUpscaler",
+    "_meta": {
+      "title": "LTX2.5 Spatial Upscaler (CRT AutoDL)"
+    }
+  },
+  "537:560": {
+    "inputs": {
+      "model_name": "24gb",
+      "patch_cublaslinear": false,
+      "attention_method": "comfy kitchen attention",
+      "enable_fp16_accumulation": true
+    },
+    "class_type": "CRTAutoDLLTX25ModelSelector",
+    "_meta": {
+      "title": "LTX2.5 Model (CRT AutoDL)"
+    }
+  },
+  "537:539": {
+    "inputs": {
+      "strength_model": 1,
+      "model": [
+        "537:560",
+        0
+      ]
+    },
+    "class_type": "CRTAutoDLLTX25ICCnetLoRA",
+    "_meta": {
+      "title": "LTX2.5 IC Cnet LoRA (CRT AutoDL)"
+    }
+  },
+  "537:540": {
+    "inputs": {
+      "strength_model": 1,
+      "model": [
+        "537:560",
+        0
+      ]
+    },
+    "class_type": "CRTAutoDLLTX25OutpaintLoRA",
+    "_meta": {
+      "title": "LTX2.5 IC Outpaint LoRA (CRT AutoDL)"
+    }
+  },
+  "537:541": {
+    "inputs": {
+      "strength_model": 1,
+      "model": [
+        "537:560",
+        0
+      ]
+    },
+    "class_type": "CRTAutoDLLTX25UpscaleICLoRA",
+    "_meta": {
+      "title": "LTX2.5 IC Upscale LoRA (CRT AutoDL)"
+    }
+  },
+  "537:506": {
+    "inputs": {
+      "model": [
+        "537:560",
+        0
+      ],
+      "vae": [
+        "537:534",
+        0
+      ],
+      "audio_vae": [
+        "537:533",
+        0
+      ],
+      "clip": [
+        "537:532",
+        0
+      ],
+      "model_union_control": [
+        "537:539",
+        0
+      ],
+      "spatial_upscale_model": [
+        "537:535",
+        0
+      ],
+      "latent_downscale_factor": [
+        "537:539",
+        1
+      ]
+    },
+    "class_type": "CRT_LTX23USModelsPipe",
+    "_meta": {
+      "title": "LTX US Models Pipe (CRT)"
+    }
+  }
+}

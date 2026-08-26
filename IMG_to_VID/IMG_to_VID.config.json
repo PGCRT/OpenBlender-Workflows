@@ -1,0 +1,13 @@
+{
+  "params": {
+    "image":      { "node": "501", "input": "image" },
+    "megapixels": { "node": "553", "input": "value" },
+    "length":     { "node": "554", "input": "value" },
+    "prompt":     { "node": "551", "input": "prompt" }
+  },
+  "image_nodes": {
+    "image": { "node": "501", "input": "image" }
+  },
+  "seed_nodes": [],
+  "output_node": "88"
+}

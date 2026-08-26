@@ -1,0 +1,56 @@
+{
+  "4": {
+    "inputs": {
+      "model_file": [
+        "14",
+        0
+      ],
+      "image": ""
+    },
+    "class_type": "Preview3D",
+    "_meta": {
+      "title": "Preview 3D & Animation"
+    }
+  },
+  "13": {
+    "inputs": {},
+    "class_type": "SkinTokensModelDownloader",
+    "_meta": {
+      "title": "SkinTokens Model Downloader"
+    }
+  },
+  "14": {
+    "inputs": {
+      "skintokens_model": [
+        "13",
+        0
+      ],
+      "top_k": 5,
+      "top_p": 0.95,
+      "temperature": 1,
+      "repetition_penalty": 2,
+      "num_beams": 10,
+      "use_skeleton": false,
+      "use_transfer": false,
+      "use_postprocess": false,
+      "model_file": [
+        "18",
+        0
+      ]
+    },
+    "class_type": "SkinTokensAutoRig",
+    "_meta": {
+      "title": "SkinTokens Auto-Rig"
+    }
+  },
+  "18": {
+    "inputs": {
+      "model_file": "none",
+      "path": ""
+    },
+    "class_type": "SkinTokensGLBLoader",
+    "_meta": {
+      "title": "SkinTokens GLB Loader"
+    }
+  }
+}

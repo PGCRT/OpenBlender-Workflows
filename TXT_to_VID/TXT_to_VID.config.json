@@ -1,0 +1,10 @@
+{
+  "params": {
+    "prompt": { "node": "546", "input": "prompt" },
+    "length": { "node": "552", "input": "value" },
+    "width":  { "node": "546", "input": "Width T2V (override)" },
+    "height": { "node": "546", "input": "Height T2V (override)" }
+  },
+  "seed_nodes": [],
+  "output_node": "88"
+}

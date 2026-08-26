@@ -1,0 +1,10 @@
+{
+  "params": {
+    "video":      { "node": "443", "input": "video" },
+    "megapixels": { "node": "566", "input": "value" },
+    "FirstFrame": { "node": "565", "input": "image" },
+    "prompt":     { "node": "562", "input": "prompt" }
+  },
+  "seed_nodes": [],
+  "output_node": "88"
+}

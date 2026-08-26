@@ -1,0 +1,201 @@
+{
+  "88": {
+    "inputs": {
+      "frame_rate": 24,
+      "loop_count": 0,
+      "filename_prefix": "AnimateDiff",
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 8,
+      "save_metadata": true,
+      "trim_to_audio": false,
+      "pingpong": false,
+      "save_output": true,
+      "images": [
+        "552",
+        0
+      ],
+      "audio": [
+        "552",
+        1
+      ]
+    },
+    "class_type": "VHS_VideoCombine",
+    "_meta": {
+      "title": "Video Combine 🎥🅥🅗🅢"
+    }
+  },
+  "499": {
+    "inputs": {},
+    "class_type": "FancyTimerNode",
+    "_meta": {
+      "title": "Execution Timer"
+    }
+  },
+  "501": {
+    "inputs": {
+      "image": "example.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "551": {
+    "inputs": {
+      "prompt": "A woman dancing in the middle of the road",
+      "seed": 0,
+      "Image I2V / V2V FirstFrame": [
+        "501",
+        0
+      ],
+      "MegaPixels (override)": [
+        "553",
+        0
+      ],
+      "Frames (override)": [
+        "554",
+        0
+      ]
+    },
+    "class_type": "CRT_LTX23USConfig",
+    "_meta": {
+      "title": "LTX US Config (CRT)"
+    }
+  },
+  "552": {
+    "inputs": {
+      "workflow_mode": "I2V",
+      "quality": "Standard",
+      "live_preview": false,
+      "frame_count_from_audio": false,
+      "vae_decode_tiled": true,
+      "unload_model_before_vae_decode": true,
+      "low_vram": true,
+      "megapixels_target": 1,
+      "aspect_ratio": "16:9 (Landscape)",
+      "frame_count": 161,
+      "v2v_mode": "Depth Control",
+      "v2v_guide_strength": 0.6,
+      "v2v_aspect_ratio": "16:9 (Landscape)",
+      "legacy_sampler_main": "euler",
+      "legacy_sampler_refine": "euler",
+      "steps": 9,
+      "generated_audio_gain_db": -12,
+      "firstframe_strength": 0.8,
+      "legacy_compat_1": false,
+      "legacy_compat_2": 0.25,
+      "legacy_compat_3": true,
+      "legacy_compat_4": 10,
+      "legacy_compat_5": 8,
+      "legacy_compat_6": 8,
+      "models_pipe": [
+        "545:536",
+        0
+      ],
+      "config_pipe": [
+        "551",
+        0
+      ]
+    },
+    "class_type": "CRT_LTX23UnifiedSampler",
+    "_meta": {
+      "title": ""
+    }
+  },
+  "553": {
+    "inputs": {
+      "value": 1
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "Megapixels"
+    }
+  },
+  "554": {
+    "inputs": {
+      "value": 161
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Frames"
+    }
+  },
+  "556": {
+    "inputs": {
+      "value": 161
+    },
+    "class_type": "CRT_IntValue",
+    "_meta": {
+      "title": "Frames"
+    }
+  },
+  "545:538": {
+    "inputs": {},
+    "class_type": "CRTAutoDLLTX25AudioVAE",
+    "_meta": {
+      "title": "LTX2.5 AUDIO VAE (CRT AutoDL)"
+    }
+  },
+  "545:539": {
+    "inputs": {},
+    "class_type": "CRTAutoDLLTX25CLIP",
+    "_meta": {
+      "title": "LTX2.5 CLIP w4a8 Light (CRT AutoDL)"
+    }
+  },
+  "545:540": {
+    "inputs": {},
+    "class_type": "CRTAutoDLLTX25VideoVAE",
+    "_meta": {
+      "title": "LTX2.5 VIDEO VAE (CRT AutoDL)"
+    }
+  },
+  "545:541": {
+    "inputs": {},
+    "class_type": "CRTAutoDLLTX25SpatialUpscaler",
+    "_meta": {
+      "title": "LTX2.5 Spatial Upscaler (CRT AutoDL)"
+    }
+  },
+  "545:550": {
+    "inputs": {
+      "model_name": "24gb",
+      "patch_cublaslinear": false,
+      "attention_method": "comfy kitchen attention",
+      "enable_fp16_accumulation": true
+    },
+    "class_type": "CRTAutoDLLTX25ModelSelector",
+    "_meta": {
+      "title": "LTX2.5 Model (CRT AutoDL)"
+    }
+  },
+  "545:536": {
+    "inputs": {
+      "model": [
+        "545:550",
+        0
+      ],
+      "vae": [
+        "545:540",
+        0
+      ],
+      "audio_vae": [
+        "545:538",
+        0
+      ],
+      "clip": [
+        "545:539",
+        0
+      ],
+      "spatial_upscale_model": [
+        "545:541",
+        0
+      ]
+    },
+    "class_type": "CRT_LTX23USModelsPipe",
+    "_meta": {
+      "title": "LTX US Models Pipe (CRT)"
+    }
+  }
+}
