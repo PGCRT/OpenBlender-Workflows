@@ -1,0 +1,146 @@
+{
+  "53": {
+    "inputs": {
+      "patch_cublaslinear": false,
+      "attention_method": "comfy kitchen attention",
+      "enable_fp16_accumulation": true
+    },
+    "class_type": "CRTAutoDLKrea2TurboModel",
+    "_meta": {
+      "title": "Krea 2 Turbo Model (CRT AutoDL)"
+    }
+  },
+  "54": {
+    "inputs": {},
+    "class_type": "CRTAutoDLKrea2VAE",
+    "_meta": {
+      "title": "Krea 2 VAE (CRT AutoDL)"
+    }
+  },
+  "55": {
+    "inputs": {},
+    "class_type": "CRTAutoDLKrea2CLIP",
+    "_meta": {
+      "title": "Krea 2 CLIP (CRT AutoDL)"
+    }
+  },
+  "56": {
+    "inputs": {
+      "text": "",
+      "clip": [
+        "55",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "57": {
+    "inputs": {
+      "image": "example.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "59": {
+    "inputs": {
+      "image": [
+        "60",
+        0
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "Get Image Size"
+    }
+  },
+  "60": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 1,
+      "resolution_steps": 1,
+      "image": [
+        "57",
+        0
+      ]
+    },
+    "class_type": "ImageScaleToTotalPixels",
+    "_meta": {
+      "title": "ImageScaleToTotalPixels"
+    }
+  },
+  "61": {
+    "inputs": {
+      "width": [
+        "59",
+        0
+      ],
+      "height": [
+        "59",
+        1
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyFlux2LatentImage",
+    "_meta": {
+      "title": "Empty Flux 2 Latent"
+    }
+  },
+  "63": {
+    "inputs": {
+      "images": [
+        "64",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "64": {
+    "inputs": {
+      "seed": 0,
+      "increment_seed": true,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "mode": "Sequential",
+      "image_megapixels": 1,
+      "edit_model_flux2klein": false,
+      "reference_mode": "per_item",
+      "enable_vae_decode": true,
+      "create_comparison_grid": false,
+      "save_images": false,
+      "save_folder_path": ".\\ComfyUI\\output",
+      "save_subfolder_name": "KSAMPLER_BATCH",
+      "save_filename_prefix": "output",
+      "model": [
+        "53",
+        0
+      ],
+      "vae": [
+        "54",
+        0
+      ],
+      "positive": [
+        "56",
+        0
+      ],
+      "latent_image": [
+        "61",
+        0
+      ]
+    },
+    "class_type": "CRT_KSamplerBatch",
+    "_meta": {
+      "title": "KSampler Batch (CRT)"
+    }
+  }
+}
