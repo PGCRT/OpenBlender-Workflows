@@ -86,9 +86,9 @@
       ],
       "batch_size": 1
     },
-    "class_type": "EmptyFlux2LatentImage",
+    "class_type": "EmptySD3LatentImage",
     "_meta": {
-      "title": "Empty Flux 2 Latent"
+      "title": "Empty SD3 Latent"
     }
   },
   "99": {
