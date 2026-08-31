@@ -74,21 +74,6 @@
       "title": "Load Image"
     }
   },
-  "97": {
-    "inputs": {
-      "upscale_method": "lanczos",
-      "megapixels": 1,
-      "resolution_steps": 1,
-      "image": [
-        "96",
-        0
-      ]
-    },
-    "class_type": "ImageScaleToTotalPixels",
-    "_meta": {
-      "title": "ImageScaleToTotalPixels"
-    }
-  },
   "98": {
     "inputs": {
       "width": [
@@ -109,7 +94,7 @@
   "99": {
     "inputs": {
       "image": [
-        "97",
+        "96",
         0
       ]
     },

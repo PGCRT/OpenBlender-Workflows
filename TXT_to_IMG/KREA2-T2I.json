@@ -49,28 +49,13 @@
   "59": {
     "inputs": {
       "image": [
-        "60",
+        "57",
         0
       ]
     },
     "class_type": "GetImageSize",
     "_meta": {
       "title": "Get Image Size"
-    }
-  },
-  "60": {
-    "inputs": {
-      "upscale_method": "lanczos",
-      "megapixels": 1,
-      "resolution_steps": 1,
-      "image": [
-        "57",
-        0
-      ]
-    },
-    "class_type": "ImageScaleToTotalPixels",
-    "_meta": {
-      "title": "ImageScaleToTotalPixels"
     }
   },
   "61": {
