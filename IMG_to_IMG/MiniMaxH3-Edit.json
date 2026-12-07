@@ -1,0 +1,154 @@
+{
+  "9": {
+    "inputs": {
+      "filename_prefix": "minimax_h3_image_edit",
+      "images": [
+        "53",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image",
+      "cnr_id": "comfy-core",
+      "ver": "0.47.0"
+    }
+  },
+  "39": {
+    "inputs": {
+      "prompt": "",
+      "width": [
+        "58",
+        1
+      ],
+      "height": [
+        "58",
+        2
+      ],
+      "clip": [
+        "44",
+        0
+      ],
+      "vae": [
+        "45",
+        0
+      ],
+      "images.image_0": [
+        "58",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3ImageConditioning",
+    "_meta": {
+      "title": "MiniMax H3 Image Conditioning",
+      "cnr_id": "comfy-core",
+      "ver": "0.47.0"
+    }
+  },
+  "43": {
+    "inputs": {
+      "model_name": "W4A8",
+      "patch_cublaslinear": false,
+      "attention_method": "comfy kitchen attention",
+      "enable_fp16_accumulation": true
+    },
+    "class_type": "CRTAutoDLMiniMaxH3ImageModel",
+    "_meta": {
+      "title": "MiniMax H3 Image Model (CRT AutoDL)",
+      "aux_id": "plugcrypt/CRT-Nodes",
+      "ver": "6b8c97f59c30b0d04b49f40e1b666ae93c72a458"
+    }
+  },
+  "44": {
+    "inputs": {
+      "model_name": "NVFP4 (Qwen3-VL-32B Conditioning)"
+    },
+    "class_type": "CRTAutoDLMiniMaxH3ImageCLIP",
+    "_meta": {
+      "title": "MiniMax H3 Image CLIP (CRT AutoDL)",
+      "aux_id": "plugcrypt/CRT-Nodes",
+      "ver": "6b8c97f59c30b0d04b49f40e1b666ae93c72a458"
+    }
+  },
+  "45": {
+    "inputs": {},
+    "class_type": "CRTAutoDLMiniMaxH3ImageVAE",
+    "_meta": {
+      "title": "MiniMax H3 Image VAE (CRT AutoDL)",
+      "aux_id": "plugcrypt/CRT-Nodes",
+      "ver": "6b8c97f59c30b0d04b49f40e1b666ae93c72a458"
+    }
+  },
+  "53": {
+    "inputs": {
+      "seed": 0,
+      "increment_seed": true,
+      "steps": 6,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "mode": "Batch (Parallel)",
+      "image_megapixels": 1,
+      "edit_model_flux2klein": false,
+      "reference_mode": "per_item",
+      "enable_vae_decode": true,
+      "create_comparison_grid": false,
+      "save_images": false,
+      "save_folder_path": ".\\ComfyUI\\output",
+      "save_subfolder_name": "KSAMPLER_BATCH",
+      "save_filename_prefix": "output",
+      "model": [
+        "43",
+        0
+      ],
+      "vae": [
+        "45",
+        0
+      ],
+      "positive": [
+        "39",
+        0
+      ],
+      "latent_image": [
+        "39",
+        1
+      ]
+    },
+    "class_type": "CRT_KSamplerBatch",
+    "_meta": {
+      "title": "KSampler Batch (CRT)",
+      "aux_id": "plugcrypt/CRT-Nodes",
+      "ver": "6b8c97f59c30b0d04b49f40e1b666ae93c72a458"
+    }
+  },
+  "54": {
+    "inputs": {
+      "image": ""
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image",
+      "cnr_id": "comfy-core",
+      "ver": "0.47.0"
+    }
+  },
+  "58": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "min_megapixels": 8,
+      "max_megapixels": 16,
+      "resolution_steps": 32,
+      "image": [
+        "54",
+        0
+      ]
+    },
+    "class_type": "ImageScaleRangeFromMp",
+    "_meta": {
+      "title": "Image Scale Range From MP (CRT)",
+      "aux_id": "plugcrypt/CRT-Nodes",
+      "ver": "6b8c97f59c30b0d04b49f40e1b666ae93c72a458"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "params": {
+    "seed":         { "node": "53", "input": "seed" },
+    "steps":        { "node": "53", "input": "steps" },
+    "prompt":       { "node": "39", "input": "prompt" },
+    "megapixels":   { "node": "14", "input": "megapixels" },
+    "aspect_ratio": { "node": "14", "input": "aspect_ratio" }
+  },
+  "seed_nodes": [{ "node": "53", "input": "seed" }],
+  "output_node": "9"
+}

@@ -1,0 +1,11 @@
+{
+  "params": {
+    "image":      { "node": "54", "input": "image" },
+    "seed":       { "node": "53", "input": "seed" },
+    "megapixels": { "node": "58", "input": "min_megapixels" },
+    "steps":      { "node": "53", "input": "steps" },
+    "prompt":     { "node": "39", "input": "prompt" }
+  },
+  "seed_nodes": [{ "node": "53", "input": "seed" }],
+  "output_node": "9"
+}
