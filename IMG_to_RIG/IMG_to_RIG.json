@@ -15,18 +15,23 @@
     },
     "class_type": "RTDETR_detect",
     "_meta": {
-      "title": "Run Real-Time Detection (RT-DETR)"
+      "title": "Run Real-Time Detection (RT-DETR)",
+      "cnr_id": "comfy-core",
+      "ver": "0.48.0"
     }
   },
   "111": {
     "inputs": {
+      "model_name": "FP16",
       "patch_cublaslinear": false,
       "attention_method": "comfy kitchen attention",
       "enable_fp16_accumulation": true
     },
     "class_type": "CRTAutoDLSAM3BodyRTDETRDetector",
     "_meta": {
-      "title": "SAM3DBody RT-DETR Detector (CRT AutoDL)"
+      "title": "SAM3DBody RT-DETR Detector (CRT AutoDL)",
+      "aux_id": "plugcrypt/CRT-Nodes",
+      "ver": "6b8c97f59c30b0d04b49f40e1b666ae93c72a458"
     }
   },
   "119": {
@@ -35,7 +40,9 @@
     },
     "class_type": "CRTAutoDLSAM3BodyModel",
     "_meta": {
-      "title": "SAM 3D Body Model (CRT AutoDL)"
+      "title": "SAM 3D Body Model (CRT AutoDL)",
+      "aux_id": "plugcrypt/CRT-Nodes",
+      "ver": "6b8c97f59c30b0d04b49f40e1b666ae93c72a458"
     }
   },
   "127": {
@@ -59,7 +66,9 @@
     },
     "class_type": "BuildPoseFile",
     "_meta": {
-      "title": "Create 3D Animation File"
+      "title": "Create 3D Animation File",
+      "cnr_id": "comfy-core",
+      "ver": "0.48.0"
     }
   },
   "129": {
@@ -82,7 +91,9 @@
     },
     "class_type": "SAM3DBody_Predict",
     "_meta": {
-      "title": "Run SAM3D Body Prediction"
+      "title": "Run SAM3D Body Prediction",
+      "cnr_id": "comfy-core",
+      "ver": "0.48.0"
     }
   },
   "130": {
@@ -98,7 +109,9 @@
     },
     "class_type": "SAM3DBody_Smooth",
     "_meta": {
-      "title": "Smooth SAM3D Body Pose Data"
+      "title": "Smooth SAM3D Body Pose Data",
+      "cnr_id": "comfy-core",
+      "ver": "0.48.0"
     }
   },
   "133": {
@@ -111,7 +124,9 @@
     },
     "class_type": "Preview3D",
     "_meta": {
-      "title": "Preview 3D & Animation"
+      "title": "Preview 3D & Animation",
+      "cnr_id": "comfy-core",
+      "ver": "0.48.0"
     }
   },
   "136": {
@@ -120,7 +135,9 @@
     },
     "class_type": "LoadImage",
     "_meta": {
-      "title": "Load Image"
+      "title": "Load Image",
+      "cnr_id": "comfy-core",
+      "ver": "0.48.0"
     }
   }
 }
