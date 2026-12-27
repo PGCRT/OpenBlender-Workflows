@@ -1,0 +1,13 @@
+{
+  "params": {
+    "prompt":         { "node": "73", "input": "text" },
+    "megapixels":     { "node": "66", "inputs": ["min_megapixels", "max_megapixels"] },
+    "turbo":          { "node": "62", "input": "value" },
+    "prompt_enhance": { "node": "71", "input": "value" }
+  },
+  "seed_nodes": [
+    { "node": "11", "input": "noise_seed" },
+    { "node": "80", "input": "value" }
+  ],
+  "output_node": "18"
+}

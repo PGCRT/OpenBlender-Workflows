@@ -56,7 +56,7 @@
       "camera_translation": "off",
       "track_index": -1,
       "pose_data": [
-        "130",
+        "129",
         0
       ],
       "sam3d_body_model": [
@@ -92,24 +92,6 @@
     "class_type": "SAM3DBody_Predict",
     "_meta": {
       "title": "Run SAM3D Body Prediction",
-      "cnr_id": "comfy-core",
-      "ver": "0.48.0"
-    }
-  },
-  "130": {
-    "inputs": {
-      "strength": 1,
-      "method": "gaussian",
-      "window": 7,
-      "rotation_threshold_degrees": 15,
-      "mhr_pose_data": [
-        "129",
-        0
-      ]
-    },
-    "class_type": "SAM3DBody_Smooth",
-    "_meta": {
-      "title": "Smooth SAM3D Body Pose Data",
       "cnr_id": "comfy-core",
       "ver": "0.48.0"
     }

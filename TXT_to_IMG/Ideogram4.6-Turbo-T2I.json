@@ -1,0 +1,440 @@
+{
+  "9": {
+    "inputs": {
+      "text": [
+        "74",
+        0
+      ],
+      "keep_clip_loaded": true,
+      "use_cache": true,
+      "clip": [
+        "57",
+        0
+      ]
+    },
+    "class_type": "CRTCLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (no LoRA)",
+      "aux_id": "plugcrypt/CRT-Nodes",
+      "ver": "6b8c97f59c30b0d04b49f40e1b666ae93c72a458"
+    }
+  },
+  "10": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect",
+      "cnr_id": "comfy-core",
+      "ver": "0.48.0"
+    }
+  },
+  "11": {
+    "inputs": {
+      "noise_seed": 771693114169114
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise",
+      "cnr_id": "comfy-core",
+      "ver": "0.48.0"
+    }
+  },
+  "12": {
+    "inputs": {
+      "model": [
+        "59",
+        0
+      ],
+      "conditioning": [
+        "9",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "Basic Guider",
+      "cnr_id": "comfy-core",
+      "ver": "0.48.0"
+    }
+  },
+  "13": {
+    "inputs": {
+      "noise": [
+        "11",
+        0
+      ],
+      "guider": [
+        "12",
+        0
+      ],
+      "sampler": [
+        "10",
+        0
+      ],
+      "sigmas": [
+        "15",
+        0
+      ],
+      "latent_image": [
+        "79",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced",
+      "cnr_id": "comfy-core",
+      "ver": "0.48.0"
+    }
+  },
+  "14": {
+    "inputs": {
+      "samples": [
+        "13",
+        0
+      ],
+      "vae": [
+        "56",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode",
+      "cnr_id": "comfy-core",
+      "ver": "0.48.0"
+    }
+  },
+  "15": {
+    "inputs": {
+      "steps": [
+        "60",
+        0
+      ],
+      "width": [
+        "66",
+        1
+      ],
+      "height": [
+        "66",
+        2
+      ],
+      "mu": 1.25,
+      "std": 2.25,
+      "alpha": 0.25
+    },
+    "class_type": "Ideogram4Scheduler",
+    "_meta": {
+      "title": "Ideogram 4 Scheduler",
+      "cnr_id": "comfy-core",
+      "ver": "0.48.0"
+    }
+  },
+  "18": {
+    "inputs": {
+      "filename_prefix": "",
+      "images": [
+        "14",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image",
+      "cnr_id": "comfy-core",
+      "ver": "0.48.0"
+    }
+  },
+  "55": {
+    "inputs": {
+      "patch_cublaslinear": false,
+      "attention_method": "comfy kitchen attention",
+      "enable_fp16_accumulation": true
+    },
+    "class_type": "CRTAutoDLIdeogram46Model",
+    "_meta": {
+      "title": "Ideogram 4.6 Model (CRT AutoDL)",
+      "aux_id": "plugcrypt/CRT-Nodes",
+      "ver": "6b8c97f59c30b0d04b49f40e1b666ae93c72a458"
+    }
+  },
+  "56": {
+    "inputs": {},
+    "class_type": "CRTAutoDLIdeogram46VAE",
+    "_meta": {
+      "title": "Ideogram 4.6 VAE (CRT AutoDL)",
+      "aux_id": "plugcrypt/CRT-Nodes",
+      "ver": "6b8c97f59c30b0d04b49f40e1b666ae93c72a458"
+    }
+  },
+  "57": {
+    "inputs": {},
+    "class_type": "CRTAutoDLIdeogram46CLIP",
+    "_meta": {
+      "title": "Ideogram 4.6 CLIP Qwen3VL-8B (CRT AutoDL)",
+      "aux_id": "plugcrypt/CRT-Nodes",
+      "ver": "6b8c97f59c30b0d04b49f40e1b666ae93c72a458"
+    }
+  },
+  "58": {
+    "inputs": {
+      "strength_model": 1,
+      "model": [
+        "55",
+        0
+      ]
+    },
+    "class_type": "CRTAutoDLIdeogram46DMD2LoRA",
+    "_meta": {
+      "title": "Ideogram 4.6 DMD2 2-Step LoRA (CRT AutoDL)",
+      "aux_id": "plugcrypt/CRT-Nodes",
+      "ver": "6b8c97f59c30b0d04b49f40e1b666ae93c72a458"
+    }
+  },
+  "59": {
+    "inputs": {
+      "switch": [
+        "62",
+        0
+      ],
+      "on_false": [
+        "55",
+        0
+      ],
+      "on_true": [
+        "58",
+        0
+      ]
+    },
+    "class_type": "LazySwitchKJ",
+    "_meta": {
+      "title": "Lazy Switch KJ",
+      "cnr_id": "comfyui-kjnodes",
+      "ver": "2a64f592a9b27166642527dd42f759bc73431286"
+    }
+  },
+  "60": {
+    "inputs": {
+      "switch": [
+        "62",
+        0
+      ],
+      "on_false": [
+        "63",
+        0
+      ],
+      "on_true": [
+        "61",
+        0
+      ]
+    },
+    "class_type": "LazySwitchKJ",
+    "_meta": {
+      "title": "Lazy Switch KJ",
+      "cnr_id": "comfyui-kjnodes",
+      "ver": "2a64f592a9b27166642527dd42f759bc73431286"
+    }
+  },
+  "61": {
+    "inputs": {
+      "value": 2
+    },
+    "class_type": "INTConstant",
+    "_meta": {
+      "title": "Turbo",
+      "cnr_id": "comfyui-kjnodes",
+      "ver": "2a64f592a9b27166642527dd42f759bc73431286"
+    }
+  },
+  "62": {
+    "inputs": {
+      "value": false
+    },
+    "class_type": "PrimitiveBoolean",
+    "_meta": {
+      "title": "Enable Turbo?",
+      "cnr_id": "comfy-core",
+      "ver": "0.48.0"
+    }
+  },
+  "63": {
+    "inputs": {
+      "value": 12
+    },
+    "class_type": "INTConstant",
+    "_meta": {
+      "title": "Default",
+      "cnr_id": "comfyui-kjnodes",
+      "ver": "2a64f592a9b27166642527dd42f759bc73431286"
+    }
+  },
+  "66": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "min_megapixels": 1,
+      "max_megapixels": 1,
+      "resolution_steps": 32,
+      "image": [
+        "68",
+        0
+      ]
+    },
+    "class_type": "ImageScaleRangeFromMp",
+    "_meta": {
+      "title": "Image Scale Range From MP (CRT)",
+      "aux_id": "plugcrypt/CRT-Nodes",
+      "ver": "6b8c97f59c30b0d04b49f40e1b666ae93c72a458"
+    }
+  },
+  "68": {
+    "inputs": {
+      "image": "example.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image",
+      "cnr_id": "comfy-core",
+      "ver": "0.48.0"
+    }
+  },
+  "69": {
+    "inputs": {
+      "prompt": [
+        "73",
+        0
+      ],
+      "seed": [
+        "80",
+        0
+      ],
+      "max_length": 8192,
+      "temperature": 0.7,
+      "top_k": 19,
+      "top_p": 0.8,
+      "clip": [
+        "78",
+        0
+      ],
+      "width": [
+        "66",
+        1
+      ],
+      "height": [
+        "66",
+        2
+      ]
+    },
+    "class_type": "Ideogram46MagicPrompt",
+    "_meta": {
+      "title": "Ideogram 4.6 Magic Prompt",
+      "cnr_id": "comfy-core",
+      "ver": "0.48.0"
+    }
+  },
+  "71": {
+    "inputs": {
+      "value": true
+    },
+    "class_type": "PrimitiveBoolean",
+    "_meta": {
+      "title": "Enable Prompt Enhancer?",
+      "cnr_id": "comfy-core",
+      "ver": "0.48.0"
+    }
+  },
+  "72": {
+    "inputs": {
+      "switch": [
+        "71",
+        0
+      ],
+      "on_false": [
+        "73",
+        0
+      ],
+      "on_true": [
+        "69",
+        0
+      ]
+    },
+    "class_type": "LazySwitchKJ",
+    "_meta": {
+      "title": "Lazy Switch KJ",
+      "cnr_id": "comfyui-kjnodes",
+      "ver": "2a64f592a9b27166642527dd42f759bc73431286"
+    }
+  },
+  "73": {
+    "inputs": {
+      "text": ""
+    },
+    "class_type": "CRT_Textbox",
+    "_meta": {
+      "title": "Prompt Input",
+      "aux_id": "plugcrypt/CRT-Nodes",
+      "ver": "6b8c97f59c30b0d04b49f40e1b666ae93c72a458"
+    }
+  },
+  "74": {
+    "inputs": {
+      "text": "",
+      "passthrough": [
+        "72",
+        0
+      ]
+    },
+    "class_type": "CRT_Textbox",
+    "_meta": {
+      "title": "Prompt Output",
+      "aux_id": "plugcrypt/CRT-Nodes",
+      "ver": "6b8c97f59c30b0d04b49f40e1b666ae93c72a458"
+    }
+  },
+  "78": {
+    "inputs": {
+      "strength_clip": 1,
+      "clip": [
+        "57",
+        0
+      ]
+    },
+    "class_type": "CRTAutoDLIdeogram46CLIPLoRA",
+    "_meta": {
+      "title": "Ideogram 4.6 CLIP LoRA (CRT AutoDL)",
+      "aux_id": "plugcrypt/CRT-Nodes",
+      "ver": "6b8c97f59c30b0d04b49f40e1b666ae93c72a458"
+    }
+  },
+  "79": {
+    "inputs": {
+      "width": [
+        "66",
+        1
+      ],
+      "height": [
+        "66",
+        2
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyFlux2LatentImage",
+    "_meta": {
+      "title": "Empty Flux 2 Latent",
+      "cnr_id": "comfy-core",
+      "ver": "0.48.0"
+    }
+  },
+  "80": {
+    "inputs": {
+      "value": 42
+    },
+    "class_type": "INTConstant",
+    "_meta": {
+      "title": "INT Constant",
+      "cnr_id": "comfyui-kjnodes",
+      "ver": "2a64f592a9b27166642527dd42f759bc73431286"
+    }
+  }
+}

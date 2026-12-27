@@ -1,0 +1,80 @@
+{
+  "1": {
+    "inputs": {
+      "pipeline_mode": "glr_gmr",
+      "glr_preset": "edge_xxs",
+      "detector_mode": "tracker_iterative",
+      "accelerator": "auto",
+      "cpu_threads": 12,
+      "frame_stride": 1,
+      "max_frames": 0,
+      "fitter_steps": 500,
+      "openxr_postprocess": true,
+      "smoothing_alpha": 1.0,
+      "fill_missing": true,
+      "draw_overlay": false,
+      "include_landmarks": false,
+      "timestamp_fps": 0.0,
+      "keep_models_loaded": true,
+      "video_path": "",
+      "glb_save_path": "",
+      "glb_mode": "gnm_head_openxr",
+      "glb_fps": [
+        "4",
+        0
+      ],
+      "glb_every_n_frames": 1,
+      "images": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "CRT_GNMFaceMocap",
+    "_meta": {
+      "title": "GNM Face Mocap (All-in-One) (CRT)",
+      "aux_id": "plugcrypt/CRT-Nodes"
+    }
+  },
+  "2": {
+    "inputs": {
+      "video": "2026-12-08 21-38-04.mp4",
+      "force_rate": 0,
+      "custom_width": 0,
+      "custom_height": 0,
+      "frame_load_cap": 0,
+      "skip_first_frames": 0,
+      "select_every_nth": 1,
+      "format": "None"
+    },
+    "class_type": "VHS_LoadVideo",
+    "_meta": {
+      "title": "Load Video (Upload) \ud83c\udfa5\ud83c\udd65\ud83c\udd57\ud83c\udd62",
+      "cnr_id": "comfyui-videohelpersuite"
+    }
+  },
+  "4": {
+    "inputs": {
+      "video_info": [
+        "2",
+        3
+      ]
+    },
+    "class_type": "VHS_VideoInfo",
+    "_meta": {
+      "title": "Video Info \ud83c\udfa5\ud83c\udd65\ud83c\udd57\ud83c\udd62",
+      "cnr_id": "comfyui-videohelpersuite"
+    }
+  },
+  "5": {
+    "inputs": {
+      "source": [
+        "1",
+        5
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "Output Sink"
+    }
+  }
+}

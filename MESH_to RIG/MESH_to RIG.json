@@ -1,17 +1,4 @@
 {
-  "4": {
-    "inputs": {
-      "model_file": [
-        "14",
-        0
-      ],
-      "image": ""
-    },
-    "class_type": "Preview3D",
-    "_meta": {
-      "title": "Preview 3D & Animation"
-    }
-  },
   "13": {
     "inputs": {},
     "class_type": "SkinTokensModelDownloader",

@@ -1,8 +1,7 @@
 {
   "1": {
     "inputs": {
-      "file": "",
-      "video-preview": ""
+      "file": ""
     },
     "class_type": "LoadVideo",
     "_meta": {
@@ -299,7 +298,9 @@
       ],
       "space": "global",
       "export_fps": 0.0,
-      "filename_prefix": "3d/vid_to_rig"
+      "filename_prefix": "3d/vid_to_rig",
+      "include_mesh": false,
+      "cleanup_run_dir": true
     },
     "class_type": "CRTExMRExportGLB",
     "_meta": {
@@ -308,75 +309,14 @@
   },
   "12": {
     "inputs": {
-      "filename_prefix": "3d/vid_to_rig",
-      "viewport_state": {
-        "image": "",
-        "mask": "",
-        "normal": "",
-        "camera_info": {
-          "position": {
-            "x": 5.305053531448094,
-            "y": 1.4747112535085691,
-            "z": -0.2745287978882132
-          },
-          "target": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "zoom": 1,
-          "cameraType": "perspective",
-          "quaternion": {
-            "x": -0.0929481086780369,
-            "y": 0.7185114691135088,
-            "z": 0.09788240821407704,
-            "w": 0.6822909584684058
-          },
-          "fov": 35,
-          "aspect": 1,
-          "near": 0.01,
-          "far": 10000,
-          "frustum": {
-            "left": -5,
-            "right": 5,
-            "top": 5,
-            "bottom": -5
-          }
-        },
-        "recording": "",
-        "model_3d_info": [
-          {
-            "position": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "quaternion": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 1
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            }
-          }
-        ]
-      },
-      "width": 1024,
-      "height": 1024,
-      "model_3d": [
+      "source": [
         "11",
-        0
+        1
       ]
     },
-    "class_type": "Save3DAdvanced",
+    "class_type": "PreviewAny",
     "_meta": {
-      "title": "Save 3D (Advanced)",
-      "cnr_id": "comfy-core",
-      "ver": "0.47.0"
+      "title": "GLB Path Output"
     }
   }
 }
